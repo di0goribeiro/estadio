@@ -1,6 +1,6 @@
 const config = {
-  db: "mongodb+srv://diogocostaofc3_db_user:DUnDIsx90jlIT3NM@cluster0.b1nx2iw.mongodb.net/",
-  secret: "supersecret",
+  db: process.env.MONGO_URI,
+  secret: process.env.JWT_SECRET,
   expiresPassword: 86400, // expires in 24hours
   saltRounds: 10,
 };
