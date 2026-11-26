@@ -9,6 +9,8 @@ const port = process.env.PORT || 5000;
 let router = require('./router');
 var app = express();
 
+app.get('/health', (req, res) => res.json({ ok: true }));
+
 mongoose.connect(config.db)
 .then(() => console.log('Conection successful!'))
 .catch((err) => console.error(err));
@@ -33,6 +35,6 @@ app.use(router.init(io));
 app.use('/images', express.static(path.join(__dirname, 'images')))
 
 
-server.listen(port, hostname, () => {
-  console.log(`Server running at http://${hostname}:${port}`);
+server.listen(port, '0.0.0.0', () => {
+  console.log(`Server running on port ${port}`);
 });
