@@ -28,9 +28,6 @@ export default defineConfig({
       }
     }
   },
-  build: {
-    outDir: 'build', // CRA's default build output
-  },
   test: {
     globals: true,              // describe/it/expect without imports (like Jest)
     environment: 'jsdom',       // simulates the browser (fixes "document is not defined")
